@@ -1,0 +1,17 @@
+﻿@model List<(string Email, string Roles)>
+@{ ViewData["Title"] = "Administration"; }
+
+<h1>Espace administrateur</h1>
+<p>Gestion des comptes et des données sensibles.</p>
+<a class="btn btn-primary mb-3" asp-controller="Livres" asp-action="Create">Ajouter un livre</a>
+
+<h2 class="h4">Comptes</h2>
+<table class="table table-sm">
+    <thead><tr><th>Email</th><th>Rôle(s)</th></tr></thead>
+    <tbody>
+    @foreach (var c in Model)
+    {
+        <tr><td>@c.Email</td><td>@c.Roles</td></tr>
+    }
+    </tbody>
+</table>

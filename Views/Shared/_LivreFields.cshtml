@@ -1,0 +1,38 @@
+﻿@model Livre
+
+<div class="mb-3">
+    <label asp-for="Titre" class="form-label"></label>
+    <input asp-for="Titre" class="form-control" />
+    <span asp-validation-for="Titre" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Auteur" class="form-label"></label>
+    <input asp-for="Auteur" class="form-control" />
+    <span asp-validation-for="Auteur" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="AnneePublication" class="form-label"></label>
+    <input asp-for="AnneePublication" class="form-control" type="number" />
+    <span asp-validation-for="AnneePublication" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Isbn" class="form-label"></label>
+    <input asp-for="Isbn" class="form-control" />
+    <span asp-validation-for="Isbn" class="text-danger"></span>
+</div>
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="NombreExemplaires" class="form-label"></label>
+        <input asp-for="NombreExemplaires" class="form-control" type="number" min="0" />
+        <span asp-validation-for="NombreExemplaires" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="NombreDisponibles" class="form-label"></label>
+        <input asp-for="NombreDisponibles" class="form-control" type="number" min="0" />
+        <span asp-validation-for="NombreDisponibles" class="text-danger"></span>
+    </div>
+</div>
+<div class="form-check mb-3">
+    <input asp-for="Disponible" class="form-check-input" />
+    <label asp-for="Disponible" class="form-check-label"></label>
+</div>

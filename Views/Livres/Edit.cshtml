@@ -1,0 +1,13 @@
+﻿@model Livre
+@{ ViewData["Title"] = "Modifier un livre"; }
+
+<h1>Modifier un livre</h1>
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+    <input type="hidden" asp-for="Id" />
+    <partial name="_LivreFields" model="Model" />
+    <button type="submit" class="btn btn-primary">Enregistrer</button>
+    <a class="btn btn-secondary" asp-action="Index">Annuler</a>
+</form>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

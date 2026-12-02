@@ -1,0 +1,15 @@
+﻿@model IEnumerable<Livre>
+@{ ViewData["Title"] = "Emprunts"; }
+
+<h1>Emprunts en cours</h1>
+<p class="text-muted">Livres dont au moins un exemplaire est actuellement sorti.</p>
+
+<table class="table table-striped">
+    <thead><tr><th>Titre</th><th>Auteur</th><th>Exemplaires empruntés</th></tr></thead>
+    <tbody>
+    @foreach (var l in Model)
+    {
+        <tr><td>@l.Titre</td><td>@l.Auteur</td><td>@(l.NombreExemplaires - l.NombreDisponibles)</td></tr>
+    }
+    </tbody>
+</table>

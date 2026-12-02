@@ -1,0 +1,44 @@
+﻿@model IEnumerable<Livre>
+@{ ViewData["Title"] = "Inventaire"; }
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Inventaire</h1>
+    <a class="btn btn-primary" asp-action="Create">Ajouter un livre</a>
+</div>
+
+<form method="get" asp-action="Index" class="row g-2 mb-3">
+    <div class="col-auto">
+        <input type="text" name="q" value="@ViewData["Recherche"]" class="form-control" placeholder="Titre, auteur ou ISBN" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-primary">Rechercher</button>
+        <a class="btn btn-link" asp-action="Index">Réinitialiser</a>
+    </div>
+</form>
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(m => m.Titre)</th>
+            <th>@Html.DisplayNameFor(m => m.Auteur)</th>
+            <th>@Html.DisplayNameFor(m => m.Isbn)</th>
+            <th>Disponibles / Total</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var l in Model)
+    {
+        <tr>
+            <td>@l.Titre</td>
+            <td>@l.Auteur</td>
+            <td>@l.Isbn</td>
+            <td>@l.NombreDisponibles / @l.NombreExemplaires</td>
+            <td class="text-end">
+                <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@l.Id">Modifier</a>
+                <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@l.Id">Supprimer</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

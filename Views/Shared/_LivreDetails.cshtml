@@ -1,0 +1,16 @@
+﻿@model Livre
+
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Titre)</dt>
+    <dd class="col-sm-9">@Model.Titre</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Auteur)</dt>
+    <dd class="col-sm-9">@Model.Auteur</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.AnneePublication)</dt>
+    <dd class="col-sm-9">@(Model.AnneePublication?.ToString() ?? "—")</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Isbn)</dt>
+    <dd class="col-sm-9">@(Model.Isbn ?? "—")</dd>
+    <dt class="col-sm-3">Exemplaires</dt>
+    <dd class="col-sm-9">@Model.NombreDisponibles / @Model.NombreExemplaires disponibles</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Disponible)</dt>
+    <dd class="col-sm-9">@(Model.Disponible ? "Oui" : "Non")</dd>
+</dl>
