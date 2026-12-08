@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 
-namespace tpsecurite.Data;
+namespace BiblioApp.Data;
 
 public static class RoleInitializer
 {

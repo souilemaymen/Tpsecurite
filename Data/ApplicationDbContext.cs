@@ -1,9 +1,9 @@
-﻿using tpsecurite.Models;
+﻿using BiblioApp.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
-namespace tpsecurite.Data;
+namespace BiblioApp.Data;
 
 public class ApplicationDbContext : IdentityDbContext<IdentityUser, IdentityRole, string>
 {
