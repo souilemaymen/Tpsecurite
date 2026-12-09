@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
-namespace BiblioApp.Data;
+namespace tpsecurite.Data;
 
 public static class SeedData
 {
